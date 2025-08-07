@@ -19,7 +19,8 @@ interface TopCollege {
 
 export default function TopColleges() {
   const { data: topColleges, isLoading, error } = useQuery({
-    queryKey: ['/api/colleges/top', { limit: 10 }],
+    queryKey: ['/api/colleges/top', 10],
+    queryFn: () => fetch('/api/colleges/top?limit=10').then(res => res.json()),
   });
 
   if (error) {

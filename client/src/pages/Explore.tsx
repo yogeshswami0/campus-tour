@@ -77,7 +77,7 @@ export default function Explore() {
                     <SelectValue placeholder="College Type" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Types</SelectItem>
+                    <SelectItem value="all">All Types</SelectItem>
                     {collegeTypes.map(type => (
                       <SelectItem key={type} value={type}>{type}</SelectItem>
                     ))}
@@ -91,7 +91,7 @@ export default function Explore() {
                     <SelectValue placeholder="State" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All States</SelectItem>
+                    <SelectItem value="all">All States</SelectItem>
                     {states.map(state => (
                       <SelectItem key={state} value={state}>{state}</SelectItem>
                     ))}

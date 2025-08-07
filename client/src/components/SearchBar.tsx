@@ -20,7 +20,8 @@ export default function SearchBar() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const { data: suggestions = [], isLoading } = useQuery({
-    queryKey: ['/api/colleges/search', { q: query }],
+    queryKey: ['/api/colleges/search', query],
+    queryFn: () => fetch(`/api/colleges/search?q=${encodeURIComponent(query)}`).then(res => res.json()),
     enabled: query.length >= 2,
   });
 

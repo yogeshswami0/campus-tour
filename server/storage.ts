@@ -43,7 +43,7 @@ export interface IStorage {
   getCollegeByName(name: string): Promise<College | undefined>;
   searchColleges(query: string): Promise<College[]>;
   createCollege(college: InsertCollege): Promise<College>;
-  getTopCollegesByNirf(limit: number): Promise<(College & { nirfRank?: number; nirfScore?: string })[]>;
+  getTopCollegesByNirf(limit: number): Promise<College[]>;
   
   // Faculty operations
   getFacultiesByCollege(collegeId: string): Promise<Faculty[]>;
@@ -147,42 +147,12 @@ export class DatabaseStorage implements IStorage {
     return newCollege;
   }
 
-  async getTopCollegesByNirf(limit: number): Promise<(College & { nirfRank?: number; nirfScore?: string })[]> {
-    const currentYear = new Date().getFullYear();
-    
+  async getTopCollegesByNirf(limit: number): Promise<College[]> {
     return await db
-      .select({
-        id: colleges.id,
-        name: colleges.name,
-        shortName: colleges.shortName,
-        location: colleges.location,
-        state: colleges.state,
-        city: colleges.city,
-        establishedYear: colleges.establishedYear,
-        type: colleges.type,
-        website: colleges.website,
-        description: colleges.description,
-        logoUrl: colleges.logoUrl,
-        bannerUrl: colleges.bannerUrl,
-        studentCount: colleges.studentCount,
-        facultyCount: colleges.facultyCount,
-        campusSize: colleges.campusSize,
-        createdAt: colleges.createdAt,
-        updatedAt: colleges.updatedAt,
-        nirfRank: nirfRankings.overallRank,
-        nirfScore: nirfRankings.overallScore,
-      })
+      .select()
       .from(colleges)
-      .leftJoin(
-        nirfRankings,
-        and(
-          eq(colleges.id, nirfRankings.collegeId),
-          eq(nirfRankings.year, currentYear),
-          eq(nirfRankings.category, 'Overall')
-        )
-      )
-      .where(sql`${nirfRankings.overallRank} IS NOT NULL`)
-      .orderBy(asc(nirfRankings.overallRank))
+      .where(sql`${colleges.nirfRank} IS NOT NULL`)
+      .orderBy(asc(colleges.nirfRank))
       .limit(limit);
   }
 
@@ -203,13 +173,13 @@ export class DatabaseStorage implements IStorage {
         whereCondition,
         or(
           ilike(faculties.name, `%${query}%`),
-          ilike(faculties.position, `%${query}%`)
+          ilike(faculties.designation, `%${query}%`)
         )
       );
     }
     
     if (department) {
-      whereCondition = and(whereCondition, eq(faculties.department, department));
+      whereCondition = and(whereCondition, eq(faculties.departmentId, department));
     }
 
     return await db
