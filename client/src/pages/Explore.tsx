@@ -11,8 +11,8 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Explore() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedType, setSelectedType] = useState("");
-  const [selectedState, setSelectedState] = useState("");
+  const [selectedType, setSelectedType] = useState("all");
+  const [selectedState, setSelectedState] = useState("all");
 
   const { data: colleges, isLoading } = useQuery({
     queryKey: ['/api/colleges', { limit: 50 }],
@@ -29,8 +29,8 @@ export default function Explore() {
       college.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       college.location.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesType = !selectedType || college.type === selectedType;
-    const matchesState = !selectedState || college.state === selectedState;
+    const matchesType = !selectedType || selectedType === "all" || college.type === selectedType;
+    const matchesState = !selectedState || selectedState === "all" || college.state === selectedState;
     
     return matchesSearch && matchesType && matchesState;
   });
@@ -104,8 +104,8 @@ export default function Explore() {
                   variant="outline" 
                   onClick={() => {
                     setSearchQuery("");
-                    setSelectedType("");
-                    setSelectedState("");
+                    setSelectedType("all");
+                    setSelectedState("all");
                   }}
                   className="w-full"
                   data-testid="button-clear-filters"
@@ -116,20 +116,20 @@ export default function Explore() {
             </div>
             
             {/* Active Filters */}
-            {(selectedType || selectedState || searchQuery) && (
+            {((selectedType && selectedType !== "all") || (selectedState && selectedState !== "all") || searchQuery) && (
               <div className="mt-4 flex flex-wrap gap-2" data-testid="active-filters">
                 {searchQuery && (
                   <Badge variant="secondary" className="cursor-pointer" onClick={() => setSearchQuery("")}>
                     Search: {searchQuery} ✕
                   </Badge>
                 )}
-                {selectedType && (
-                  <Badge variant="secondary" className="cursor-pointer" onClick={() => setSelectedType("")}>
+                {selectedType && selectedType !== "all" && (
+                  <Badge variant="secondary" className="cursor-pointer" onClick={() => setSelectedType("all")}>
                     Type: {selectedType} ✕
                   </Badge>
                 )}
-                {selectedState && (
-                  <Badge variant="secondary" className="cursor-pointer" onClick={() => setSelectedState("")}>
+                {selectedState && selectedState !== "all" && (
+                  <Badge variant="secondary" className="cursor-pointer" onClick={() => setSelectedState("all")}>
                     State: {selectedState} ✕
                   </Badge>
                 )}
