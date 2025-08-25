@@ -1,0 +1,19 @@
+[
+  { "name": "Google", "industry": "Technology", "website": "https://google.com", "logoUrl": "https://logo.clearbit.com/google.com" },
+  { "name": "Microsoft", "industry": "Technology", "website": "https://microsoft.com", "logoUrl": "https://logo.clearbit.com/microsoft.com" },
+  { "name": "Amazon", "industry": "E-commerce", "website": "https://amazon.com", "logoUrl": "https://logo.clearbit.com/amazon.com" },
+  { "name": "Apple", "industry": "Technology", "website": "https://apple.com", "logoUrl": "https://logo.clearbit.com/apple.com" },
+  { "name": "Infosys", "industry": "IT Services", "website": "https://infosys.com", "logoUrl": "https://logo.clearbit.com/infosys.com" },
+  { "name": "TCS", "industry": "IT Services", "website": "https://tcs.com", "logoUrl": "https://logo.clearbit.com/tcs.com" },
+  { "name": "Wipro", "industry": "IT Services", "website": "https://wipro.com", "logoUrl": "https://logo.clearbit.com/wipro.com" },
+  { "name": "HCL Technologies", "industry": "IT Services", "website": "https://hcltech.com", "logoUrl": "https://logo.clearbit.com/hcltech.com" },
+  { "name": "IBM", "industry": "Technology", "website": "https://ibm.com", "logoUrl": "https://logo.clearbit.com/ibm.com" },
+  { "name": "Accenture", "industry": "Consulting", "website": "https://accenture.com", "logoUrl": "https://logo.clearbit.com/accenture.com" },
+  { "name": "Cognizant", "industry": "IT Services", "website": "https://cognizant.com", "logoUrl": "https://logo.clearbit.com/cognizant.com" },
+  { "name": "Capgemini", "industry": "Consulting", "website": "https://capgemini.com", "logoUrl": "https://logo.clearbit.com/capgemini.com" },
+  { "name": "Oracle", "industry": "Technology", "website": "https://oracle.com", "logoUrl": "https://logo.clearbit.com/oracle.com" },
+  { "name": "SAP", "industry": "Software", "website": "https://sap.com", "logoUrl": "https://logo.clearbit.com/sap.com" },
+  { "name": "Dell Technologies", "industry": "Technology", "website": "https://dell.com", "logoUrl": "https://logo.clearbit.com/dell.com" },
+  { "name": "Cisco Systems", "industry": "Networking", "website": "https://cisco.com", "logoUrl": "https://logo.clearbit.com/cisco.com" },
+  { "name": "Salesforce", "industry": "Software", "website": "https://salesforce.com", "logoUrl": "https://logo.clearbit.com/salesforce.com" }
+]

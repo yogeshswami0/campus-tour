@@ -1,0 +1,861 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Tour - Explore Indian Colleges</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'academic-blue': '#2563EB',
+                        'deep-blue': '#1E40AF',
+                        'golden': '#F59E0B'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-gray-50">
+    
+    <!-- @COMPONENT: Navigation -->
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-graduation-cap text-2xl text-academic-blue"></i>
+                        <span class="text-xl font-bold text-gray-900">Campus Tour</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-900 hover:text-academic-blue font-medium transition-colors">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-academic-blue font-medium transition-colors">Explore</a>
+                    <a href="#" class="text-gray-600 hover:text-academic-blue font-medium transition-colors">Predictor</a>
+                    <a href="#" class="text-gray-600 hover:text-academic-blue font-medium transition-colors">Rankings</a>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:inline-flex items-center px-4 py-2 border border-academic-blue text-academic-blue hover:bg-academic-blue hover:text-white rounded-lg font-medium transition-all">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Student Login
+                    </button>
+                    <button class="md:hidden" aria-label="Open navigation menu">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: HeroSection -->
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-academic-blue to-deep-blue text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Explore India's Top Colleges
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    Discover comprehensive information, connect with students, and make informed decisions about your higher education journey.
+                </p>
+                
+                <!-- Global Search Bar -->
+                <div class="max-w-2xl mx-auto relative">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Search for any Indian college or university..." 
+                            class="w-full py-4 px-6 pl-12 pr-16 text-gray-900 rounded-xl shadow-lg text-lg focus:outline-none focus:ring-4 focus:ring-blue-300"
+                            data-implementation="Live autocomplete on typing college name"
+                        >
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg"></i>
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-academic-blue text-white px-6 py-2 rounded-lg hover:bg-deep-blue transition-colors">
+                            Search
+                        </button>
+                    </div>
+                    <!-- Search Suggestions Dropdown -->
+                    <div class="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg mt-2 hidden" data-mock="true">
+                        <div class="p-2">
+                            <div class="px-4 py-2 hover:bg-gray-50 cursor-pointer text-gray-900 text-left">IIT Delhi - Indian Institute of Technology Delhi</div>
+                            <div class="px-4 py-2 hover:bg-gray-50 cursor-pointer text-gray-900 text-left">IIT Bombay - Indian Institute of Technology Bombay</div>
+                            <div class="px-4 py-2 hover:bg-gray-50 cursor-pointer text-gray-900 text-left">IISc Bangalore - Indian Institute of Science</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: TopColleges -->
+    <!-- Top 10 NIRF Colleges Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Top 10 NIRF Ranked Colleges 2024
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Explore India's highest-ranked institutions based on latest NIRF rankings
+                </p>
+            </div>
+
+            <!-- Horizontal Scrollable Cards -->
+            <div class="relative">
+                <div class="flex space-x-6 overflow-x-auto pb-4 scrollbar-hide" style="scroll-behavior: smooth;">
+                    
+                    <!-- @MAP: topColleges.map(college => ( -->
+                    <!-- College Card 1 -->
+                    <div class="flex-shrink-0 w-80 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-shadow cursor-pointer" data-event="click:navigateToCollege">
+                        <!-- College logo/banner image -->
+                        <!-- Modern campus building with glass facade and students walking -->
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="IIT Delhi Campus" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-academic-blue text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                    #1 NIRF Rank
+                                </span>
+                                <span class="text-gray-500 text-sm">Score: 88.96</span>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-gray-900 mb-2" data-bind="college.name">
+                                IIT Delhi
+                            </h3>
+                            <p class="text-gray-600 mb-4" data-bind="college.location">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                New Delhi, Delhi
+                            </p>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">Est. 1961</span>
+                                <button class="text-academic-blue hover:text-deep-blue font-medium">
+                                    Explore <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- College Card 2 -->
+                    <div class="flex-shrink-0 w-80 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+                        <!-- Indian students studying in modern library with laptops -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="IIT Bombay Campus" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-academic-blue text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                    #2 NIRF Rank
+                                </span>
+                                <span class="text-gray-500 text-sm">Score: 85.08</span>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">IIT Bombay</h3>
+                            <p class="text-gray-600 mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                Powai, Mumbai, Maharashtra
+                            </p>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">Est. 1958</span>
+                                <button class="text-academic-blue hover:text-deep-blue font-medium">
+                                    Explore <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- College Card 3 -->
+                    <div class="flex-shrink-0 w-80 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+                        <!-- Modern university building with colonial architecture -->
+                        <img src="https://pixabay.com/get/gf9df1a2aef0ceb3883bfbb1edba1df261bc48bf0c5be30e41eea50899f60360101bb08ddc42fccc23b5fe12b8c289050071b805ecb98c0552f18856dcba9195b_1280.jpg" alt="IISc Bangalore Campus" class="w-full h-48 object-cover rounded-t-xl">
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-academic-blue text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                    #3 NIRF Rank
+                                </span>
+                                <span class="text-gray-500 text-sm">Score: 82.44</span>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">IISc Bangalore</h3>
+                            <p class="text-gray-600 mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                Bangalore, Karnataka
+                            </p>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">Est. 1909</span>
+                                <button class="text-academic-blue hover:text-deep-blue font-medium">
+                                    Explore <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More college cards would continue... -->
+                    <!-- Additional cards follow same pattern -->
+                    
+                </div>
+                <!-- @END_MAP )) -->
+                
+                <!-- Navigation Arrows -->
+                <button class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white border border-gray-200 rounded-full p-3 shadow-lg hover:shadow-xl transition-shadow">
+                    <i class="fas fa-chevron-left text-gray-600"></i>
+                </button>
+                <button class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white border border-gray-200 rounded-full p-3 shadow-lg hover:shadow-xl transition-shadow">
+                    <i class="fas fa-chevron-right text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TopColleges -->
+
+    <!-- @COMPONENT: CollegePage -->
+    <!-- College Detail Page Demo -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- College Header -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-8">
+                <!-- College banner image -->
+                <!-- Panoramic view of IIT Delhi main building with students on campus -->
+                <div class="h-64 bg-cover bg-center relative" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=800');">
+                    <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h1 class="text-4xl font-bold mb-2">Indian Institute of Technology Delhi</h1>
+                        <p class="text-lg">New Delhi, Delhi • Est. 1961</p>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-academic-blue">#1</div>
+                            <div class="text-sm text-gray-600">NIRF Rank 2024</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-academic-blue">88.96</div>
+                            <div class="text-sm text-gray-600">NIRF Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-academic-blue">11,000+</div>
+                            <div class="text-sm text-gray-600">Students</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-academic-blue">₹45L</div>
+                            <div class="text-sm text-gray-600">Highest Package</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="bg-white rounded-xl shadow-sm mb-8">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6">
+                        <button class="py-4 px-1 border-b-2 border-academic-blue text-academic-blue font-medium">Overview</button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700">NIRF Rankings</button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700">Faculties</button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700">Departments</button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700">Placements</button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700">Campus Life</button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700">Student Hub</button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Main Content -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- NIRF Section -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">NIRF Rankings</h2>
+                        
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold">Current Ranking (2024)</h3>
+                                    <p class="text-gray-600">Overall category ranking</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-3xl font-bold text-academic-blue">#1</div>
+                                    <div class="text-sm text-gray-500">Score: 88.96</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full py-3 px-4 border border-academic-blue text-academic-blue rounded-lg hover:bg-academic-blue hover:text-white transition-all">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            View Previous NIRF Rankings (Last 10 Years)
+                        </button>
+                    </div>
+
+                    <!-- Academic Departments -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Academic Departments</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Department Card -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold text-gray-900 mb-2">Computer Science & Engineering</h3>
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>Average Package: ₹28.5L</div>
+                                    <div>Highest Package: ₹45L</div>
+                                    <div>Placement Rate: 98%</div>
+                                </div>
+                                <button class="mt-3 text-academic-blue hover:text-deep-blue text-sm font-medium">
+                                    View Placement Stats <i class="fas fa-chart-bar ml-1"></i>
+                                </button>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold text-gray-900 mb-2">Electronics & Communication</h3>
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>Average Package: ₹22.8L</div>
+                                    <div>Highest Package: ₹38L</div>
+                                    <div>Placement Rate: 95%</div>
+                                </div>
+                                <button class="mt-3 text-academic-blue hover:text-deep-blue text-sm font-medium">
+                                    View Placement Stats <i class="fas fa-chart-bar ml-1"></i>
+                                </button>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold text-gray-900 mb-2">Mechanical Engineering</h3>
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>Average Package: ₹18.2L</div>
+                                    <div>Highest Package: ₹32L</div>
+                                    <div>Placement Rate: 92%</div>
+                                </div>
+                                <button class="mt-3 text-academic-blue hover:text-deep-blue text-sm font-medium">
+                                    View Placement Stats <i class="fas fa-chart-bar ml-1"></i>
+                                </button>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold text-gray-900 mb-2">Chemical Engineering</h3>
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>Average Package: ₹19.5L</div>
+                                    <div>Highest Package: ₹35L</div>
+                                    <div>Placement Rate: 90%</div>
+                                </div>
+                                <button class="mt-3 text-academic-blue hover:text-deep-blue text-sm font-medium">
+                                    View Placement Stats <i class="fas fa-chart-bar ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infrastructure Gallery -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Campus Infrastructure</h2>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <!-- Gallery images with zoomable functionality -->
+                            <!-- Modern library interior with students studying -->
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Central Library" class="w-full h-32 object-cover rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 text-xl"></i>
+                                </div>
+                                <div class="mt-2 text-sm font-medium text-gray-900">Central Library</div>
+                            </div>
+
+                            <!-- Laboratory with modern equipment -->
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Research Labs" class="w-full h-32 object-cover rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 text-xl"></i>
+                                </div>
+                                <div class="mt-2 text-sm font-medium text-gray-900">Research Labs</div>
+                            </div>
+
+                            <!-- Student hostel building -->
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Student Hostels" class="w-full h-32 object-cover rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 text-xl"></i>
+                                </div>
+                                <div class="mt-2 text-sm font-medium text-gray-900">Student Hostels</div>
+                            </div>
+
+                            <!-- Sports complex -->
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Sports Complex" class="w-full h-32 object-cover rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 text-xl"></i>
+                                </div>
+                                <div class="mt-2 text-sm font-medium text-gray-900">Sports Complex</div>
+                            </div>
+
+                            <!-- Cafeteria -->
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Cafeteria" class="w-full h-32 object-cover rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 text-xl"></i>
+                                </div>
+                                <div class="mt-2 text-sm font-medium text-gray-900">Cafeteria</div>
+                            </div>
+
+                            <!-- Auditorium -->
+                            <div class="relative group cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Main Auditorium" class="w-full h-32 object-cover rounded-lg">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 text-xl"></i>
+                                </div>
+                                <div class="mt-2 text-sm font-medium text-gray-900">Main Auditorium</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-8">
+                    
+                    <!-- Faculty Spotlight -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Faculty Directory</h3>
+                        
+                        <!-- Search Bar -->
+                        <div class="relative mb-4">
+                            <input type="text" placeholder="Search faculty..." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-academic-blue">
+                            <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+
+                        <!-- Department Filter -->
+                        <select class="w-full px-4 py-2 border border-gray-200 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-academic-blue">
+                            <option>All Departments</option>
+                            <option>Computer Science</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Electronics & Communication</option>
+                        </select>
+
+                        <!-- Faculty Cards -->
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900" data-bind="faculty.name">Dr. Rajesh Kumar</h4>
+                                        <p class="text-sm text-gray-600" data-bind="faculty.position">Professor, CSE</p>
+                                        <p class="text-xs text-gray-500" data-bind="faculty.email">rajesh@iitd.ac.in</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Dr. Priya Sharma</h4>
+                                        <p class="text-sm text-gray-600">Associate Professor, ECE</p>
+                                        <p class="text-xs text-gray-500">priya@iitd.ac.in</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="w-full mt-4 py-2 text-academic-blue border border-academic-blue rounded-lg hover:bg-academic-blue hover:text-white transition-all">
+                            View All Faculty
+                        </button>
+                    </div>
+
+                    <!-- Recruiters -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Top Recruiters</h3>
+                        
+                        <div class="grid grid-cols-3 gap-4">
+                            <!-- Company logos grid -->
+                            <div class="border border-gray-200 rounded-lg p-3 flex items-center justify-center h-16">
+                                <span class="text-xs font-semibold text-gray-600">Google</span>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-3 flex items-center justify-center h-16">
+                                <span class="text-xs font-semibold text-gray-600">Microsoft</span>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-3 flex items-center justify-center h-16">
+                                <span class="text-xs font-semibold text-gray-600">Amazon</span>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-3 flex items-center justify-center h-16">
+                                <span class="text-xs font-semibold text-gray-600">Apple</span>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-3 flex items-center justify-center h-16">
+                                <span class="text-xs font-semibold text-gray-600">Goldman Sachs</span>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-3 flex items-center justify-center h-16">
+                                <span class="text-xs font-semibold text-gray-600">McKinsey</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Social Hub -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Student Hub</h3>
+                        
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-users text-3xl mb-3"></i>
+                            <p class="mb-4">Connect with fellow students</p>
+                            <button class="bg-academic-blue text-white px-6 py-2 rounded-lg hover:bg-deep-blue transition-all">
+                                <i class="fas fa-sign-in-alt mr-2"></i>
+                                Login with College ID
+                            </button>
+                        </div>
+
+                        <!-- Sample social feed (for logged in students) -->
+                        <div class="hidden" data-implementation="Show after student login">
+                            <div class="space-y-4 mb-4">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div class="w-8 h-8 bg-academic-blue rounded-full flex items-center justify-center">
+                                            <span class="text-white text-sm font-semibold">AK</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-sm">Amit Kumar</h4>
+                                            <p class="text-xs text-gray-500">CSE 2nd Year</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Anyone interested in joining the robotics club? Meeting tomorrow at 5 PM in Lab 3.</p>
+                                    <div class="flex items-center space-x-4 mt-3 text-xs text-gray-500">
+                                        <button class="hover:text-academic-blue"><i class="fas fa-heart mr-1"></i>12</button>
+                                        <button class="hover:text-academic-blue"><i class="fas fa-comment mr-1"></i>3</button>
+                                        <span>2 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <textarea placeholder="Share something with your college community..." class="w-full p-3 border border-gray-200 rounded-lg resize-none" rows="3"></textarea>
+                            <button class="w-full mt-2 bg-academic-blue text-white py-2 rounded-lg hover:bg-deep-blue transition-all">
+                                Post
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CollegePage -->
+
+    <!-- @COMPONENT: CollegePredictor -->
+    <!-- College Predictor Tool -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    College Predictor Tool
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Find the best colleges and branches based on your JEE rank, percentile, and preferences
+                </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <form class="space-y-6">
+                    <!-- Input Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-trophy mr-2 text-golden"></i>
+                                JEE Rank (AIR)
+                            </label>
+                            <input type="number" placeholder="Enter your All India Rank" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-academic-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-percentage mr-2 text-golden"></i>
+                                JEE Percentile
+                            </label>
+                            <input type="number" placeholder="Enter your percentile" step="0.01" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-academic-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-users mr-2 text-golden"></i>
+                                Category
+                            </label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-academic-blue">
+                                <option>General</option>
+                                <option>OBC-NCL</option>
+                                <option>SC</option>
+                                <option>ST</option>
+                                <option>EWS</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-venus-mars mr-2 text-golden"></i>
+                                Gender
+                            </label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-academic-blue">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filters Section -->
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Preferences & Filters</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">College Type</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue" checked>
+                                        <span class="ml-2 text-sm text-gray-700">IIT</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue" checked>
+                                        <span class="ml-2 text-sm text-gray-700">NIT</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">IIIT</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">Private</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Region</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">North India</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">South India</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">East India</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">West India</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Branch Preference</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Computer Science</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">Electronics</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">Mechanical</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-gray-300 text-academic-blue focus:ring-academic-blue">
+                                        <span class="ml-2 text-sm text-gray-700">Other Branches</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center pt-6">
+                        <button type="submit" class="bg-academic-blue text-white px-8 py-3 rounded-lg hover:bg-deep-blue transition-all font-semibold">
+                            <i class="fas fa-search mr-2"></i>
+                            Predict My Colleges
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Results Preview -->
+                <div class="mt-8 pt-8 border-t border-gray-200" data-implementation="Show after form submission">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Predicted Colleges & Branches</h3>
+                    <div class="space-y-4">
+                        <!-- Result cards would be generated here -->
+                        <div class="bg-white border border-gray-200 rounded-lg p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">IIT Delhi - Computer Science</h4>
+                                <p class="text-sm text-gray-600">Cutoff Rank: 150 | Your Rank: 145</p>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    Safe Choice
+                                </span>
+                            </div>
+                            <button class="text-academic-blue hover:text-deep-blue font-medium">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CollegePredictor -->
+
+    <!-- @COMPONENT: Footer -->
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-graduation-cap text-2xl text-academic-blue"></i>
+                        <span class="text-xl font-bold">Campus Tour</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Explore India's top colleges with comprehensive information, social features, and smart tools.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Explore Colleges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">NIRF Rankings</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">College Predictor</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Add College</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Placement Reports</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Cutoff Analysis</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Campus Tours</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Student Reviews</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>
+                            <i class="fas fa-envelope mr-2"></i>
+                            swamiyogesh670@gmail.com
+                        </li>
+                        <li>
+                            <i class="fas fa-phone mr-2"></i>
+                            +91 7878753174
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            NIT JAMSHEDPUR, JHARKHAND, INDIA, 831014
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 Campus Tour. All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Data Sources</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Search functionality mock
+            const searchInput = document.querySelector('input[placeholder="Search for any Indian college or university..."]');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    // TODO: Implement live autocomplete functionality
+                    console.log('Searching for:', this.value);
+                });
+            }
+
+            // Tab navigation
+            const tabs = document.querySelectorAll('nav button');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // TODO: Implement tab switching logic
+                    tabs.forEach(t => t.classList.remove('border-academic-blue', 'text-academic-blue'));
+                    tabs.forEach(t => t.classList.add('border-transparent', 'text-gray-500'));
+                    
+                    this.classList.remove('border-transparent', 'text-gray-500');
+                    this.classList.add('border-academic-blue', 'text-academic-blue');
+                });
+            });
+
+            // College predictor form
+            const predictorForm = document.querySelector('form');
+            if (predictorForm) {
+                predictorForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement college prediction logic
+                    console.log('Predicting colleges...');
+                });
+            }
+
+            // Gallery zoom functionality
+            const galleryImages = document.querySelectorAll('.group.cursor-pointer');
+            galleryImages.forEach(image => {
+                image.addEventListener('click', function() {
+                    // TODO: Implement image zoom modal
+                    console.log('Opening image in modal');
+                });
+            });
+        })();
+    </script>
+
+    <style>
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
+</body>
+</html>

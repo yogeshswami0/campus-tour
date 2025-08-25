@@ -1,0 +1,406 @@
+/* General container styling with vibrant gradient */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #a1c4fd 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header animations with colorful text */
+h1 {
+  font-size: 2.5rem;
+  color: #2b2d42;
+  background: linear-gradient(to right, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: slideInFromLeft 0.6s ease-out;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.text-muted-foreground {
+  color: #5c5c5c;
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Select component styling */
+.w-full {
+  width: 100%;
+}
+
+.w-72 {
+  width: 18rem;
+}
+
+/* Card component styling with tilt and vibrant hover effects */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  border: 2px solid #dfe6e9;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, rotate 0.3s ease;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+}
+
+.card:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  border-color: #ff9f43;
+}
+
+/* Card header and content with colorful borders */
+.card-header {
+  padding: 1.5rem;
+  border-bottom: 2px solid #ff6b6b;
+  background: linear-gradient(180deg, #f7f7f7 0%, #ffffff 100%);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  color: #2b2d42;
+  font-weight: 600;
+  background: linear-gradient(to right, #6b7280, #2b6a94);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-content {
+  padding: 1.5rem;
+  background: #ffffff;
+}
+
+/* Badge styling with colorful pulse animation */
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: #54a0ff;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  animation: pulse 1.2s infinite;
+  background: #ff9f43;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.badge-outline {
+  border: 2px solid #ff6b6b;
+  background: transparent;
+  color: #ff6b6b;
+}
+
+.badge-outline:hover {
+  background: #ff6b6b;
+  color: white;
+}
+
+.badge-secondary {
+  background: #55efc4;
+  color: #2d3436;
+}
+
+/* Tabs styling with vibrant transitions */
+.tabs-list {
+  background: #ffeaa7;
+  border-radius: 10px;
+  padding: 0.3rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tabs-trigger {
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  color: #2d3436;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.tabs-trigger:hover {
+  background: #fdcb6e;
+  color: #ffffff;
+}
+
+.tabs-trigger[data-state="active"] {
+  background: #ff6b6b;
+  color: white;
+  animation: slideUp 0.4s ease-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(8px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Overview tab content with grid layout */
+.grid-cols-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+/* City stats cards with tilt effect */
+.card-content.text-center {
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.card-content.text-center:hover {
+  background: #f1f2f6;
+}
+
+.card-content .text-2xl {
+  font-size: 1.5rem;
+  color: #2b2d42;
+}
+
+.card-content .text-sm {
+  font-size: 0.875rem;
+  color: #636e72;
+}
+
+/* Climate and transport cards with colorful hover effects */
+.bg-red-50 {
+  background: #ffeef0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bg-red-50:hover {
+  background: #ff7675;
+  color: white;
+  transform: translateY(-5px);
+}
+
+.bg-blue-50 {
+  background: #e7f0fa;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bg-blue-50:hover {
+  background: #74b9ff;
+  color: white;
+  transform: translateY(-5px);
+}
+
+.bg-green-50 {
+  background: #e0f7e9;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bg-green-50:hover {
+  background: #55efc4;
+  color: white;
+  transform: translateY(-5px);
+}
+
+.bg-gray-50 {
+  background: #f1f2f6;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bg-gray-50:hover {
+  background: #dfe6e9;
+  transform: translateY(-5px);
+}
+
+/* Education and opportunities with vibrant styling */
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.bg-purple-100 {
+  background: #e9d8fd;
+  transition: background 0.3s ease;
+}
+
+.bg-purple-100:hover {
+  background: #b2bec3;
+}
+
+.text-purple-600 {
+  color: #6b46c1;
+}
+
+.bg-green-100 {
+  background: #c3e6cb;
+}
+
+.bg-green-100:hover {
+  background: #55efc4;
+}
+
+/* Amenities tab with tilt effect */
+.border {
+  border: 2px solid #dfe6e9;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.border:hover {
+  border-color: #00b894;
+  transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-5px);
+}
+
+.rounded-lg {
+  border-radius: 10px;
+}
+
+.text-gray-500 {
+  color: #636e72;
+}
+
+.text-yellow-500 {
+  color: #f1c40f;
+}
+
+/* Reviews tab with star animations */
+.fill-current {
+  fill: currentColor;
+}
+
+.text-gray-300 {
+  color: #b2bec3;
+}
+
+.star {
+  transition: transform 0.3s ease;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+/* Cost breakdown with vibrant colors */
+.bg-blue-200 {
+  background: #74b9ff;
+  transition: background 0.3s ease;
+}
+
+.bg-blue-200:hover {
+  background: #0984e3;
+}
+
+.text-blue-600 {
+  color: #0984e3;
+}
+
+.text-green-600 {
+  color: #00b894;
+}
+
+.text-red-600 {
+  color: #ff4757;
+}
+
+/* Additional utility classes */
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .flex-col {
+    flex-direction: column;
+  }
+  .md\:flex-row {
+    flex-direction: row;
+  }
+  .md\:w-72 {
+    width: 18rem;
+  }
+}

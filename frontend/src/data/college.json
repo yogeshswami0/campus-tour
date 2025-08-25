@@ -1,0 +1,142 @@
+[
+  {
+    "name": "IIT Delhi",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Chemical"],
+    "ranking": 1,
+    "placements": "95%",
+    "averageFee": 200000
+  },
+  {
+    "name": "IIT Bombay",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Aerospace"],
+    "ranking": 2,
+    "placements": "93%",
+    "averageFee": 210000
+  },
+  {
+    "name": "IIT Madras",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Biotechnology"],
+    "ranking": 3,
+    "placements": "92%",
+    "averageFee": 190000
+  },
+  {
+    "name": "IIT Kanpur",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Chemical", "Aerospace"],
+    "ranking": 4,
+    "placements": "90%",
+    "averageFee": 195000
+  },
+  {
+    "name": "IIT Kharagpur",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Metallurgy"],
+    "ranking": 5,
+    "placements": "89%",
+    "averageFee": 180000
+  },
+  {
+    "name": "IIT Roorkee",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Chemical"],
+    "ranking": 6,
+    "placements": "88%",
+    "averageFee": 175000
+  },
+  {
+    "name": "IIT Guwahati",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Biotechnology"],
+    "ranking": 7,
+    "placements": "87%",
+    "averageFee": 170000
+  },
+  {
+    "name": "IIT Hyderabad",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Artificial Intelligence"],
+    "ranking": 8,
+    "placements": "85%",
+    "averageFee": 165000
+  },
+  {
+    "name": "IIT BHU Varanasi",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Chemical"],
+    "ranking": 9,
+    "placements": "84%",
+    "averageFee": 160000
+  },
+  {
+    "name": "IIT Indore",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Electronics"],
+    "ranking": 10,
+    "placements": "82%",
+    "averageFee": 150000
+  },
+  {
+    "name": "IIT Mandi",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Mathematics & Computing"],
+    "ranking": 11,
+    "placements": "80%",
+    "averageFee": 140000
+  },
+  {
+    "name": "IIT Ropar",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Biotechnology"],
+    "ranking": 12,
+    "placements": "79%",
+    "averageFee": 145000
+  },
+  {
+    "name": "IIT Patna",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Chemical"],
+    "ranking": 13,
+    "placements": "78%",
+    "averageFee": 135000
+  },
+  {
+    "name": "IIT Jodhpur",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Artificial Intelligence"],
+    "ranking": 14,
+    "placements": "77%",
+    "averageFee": 130000
+  },
+  {
+    "name": "IIT Bhubaneswar",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Electronics"],
+    "ranking": 15,
+    "placements": "76%",
+    "averageFee": 125000
+  },
+  {
+    "name": "IIT Palakkad",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Data Science"],
+    "ranking": 16,
+    "placements": "75%",
+    "averageFee": 120000
+  },
+  {
+    "name": "IIT Tirupati",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Artificial Intelligence"],
+    "ranking": 17,
+    "placements": "74%",
+    "averageFee": 115000
+  },
+  {
+    "name": "IIT Dhanbad",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Petroleum"],
+    "ranking": 18,
+    "placements": "73%",
+    "averageFee": 110000
+  },
+  {
+    "name": "IIT Bhilai",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Electronics"],
+    "ranking": 19,
+    "placements": "72%",
+    "averageFee": 105000
+  },
+  {
+    "name": "IIT Goa",
+    "branches": ["Computer Science", "Electrical", "Mechanical", "Civil", "Artificial Intelligence"],
+    "ranking": 20,
+    "placements": "70%",
+    "averageFee": 100000
+  }
+]

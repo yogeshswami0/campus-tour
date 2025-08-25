@@ -1,0 +1,139 @@
+/* collegecompare.css */
+
+/* General Body & Section */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* Heading Animations */
+.text-gradient {
+  background: linear-gradient(90deg, #7f00ff, #e100ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.8s ease-out forwards;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-in forwards;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Selection Cards */
+.bg-white {
+  background-color: white;
+}
+
+.rounded-xl {
+  border-radius: 1rem;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.animate-pop-in-card {
+  animation: pop-in-card 0.6s ease-out forwards;
+}
+
+@keyframes pop-in-card {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Input Fields */
+input[type="text"] {
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #7f00ff;
+  box-shadow: 0 0 5px #e100ff;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 0.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Table Styling */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+tbody tr {
+  transition: background 0.3s, transform 0.3s;
+}
+
+tbody tr:hover {
+  background-color: #f5f3ff;
+  transform: translateX(5px);
+}
+
+tbody tr.preferable {
+  background: linear-gradient(90deg, #7f00ff, #e100ff, #7f00ff);
+  color: white;
+  font-weight: bold;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+}
+
+.bg-green-500 { background-color: #22c55e; color: white; }
+.bg-blue-500 { background-color: #3b82f6; color: white; }
+.bg-yellow-400 { background-color: #facc15; color: black; }
+.bg-orange-500 { background-color: #f97316; color: white; }
+.bg-gray-300 { background-color: #d1d5db; color: black; }
+
+/* Scrollable Table */
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}

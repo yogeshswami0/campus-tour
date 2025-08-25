@@ -1,0 +1,172 @@
+/* ============ Root & Base ============ */
+:root {
+  --c1: #7d5fff;
+  --c2: #00d4ff;
+  --c3: #00ffa3;
+  --c4: #ff6ec7;
+  --glass: rgba(255,255,255,0.08);
+  --glass-strong: rgba(255,255,255,0.14);
+}
+
+.page-animated {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, var(--c4), var(--c1), var(--c2), var(--c3));
+  background-size: 400% 400%;
+  animation: bg-shift 16s ease infinite;
+}
+
+/* Text defaults on these pages */
+.page-animated, .page-animated * {
+  color: #fff;             /* ensure values/paragraphs stay white by default */
+}
+.page-animated .subtitle-dim,
+.page-animated .text-gray-200,
+.page-animated .text-gray-300 {
+  color: #d1d5db;          /* dimmer paragraphs */
+}
+
+/* ============ Animations ============ */
+@keyframes bg-shift {
+  0% { background-position: 0% 50%;}
+  50% { background-position: 100% 50%;}
+  100% { background-position: 0% 50%;}
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shine {
+  0% { background-position: 0% 50%;}
+  100% { background-position: 100% 50%;}
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* ============ Headings & Sections ============ */
+.title-gradient {
+  font-size: clamp(1.9rem, 2.5vw + 1rem, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, var(--c4), #ffdd00, var(--c3), var(--c2));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+.section-heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* ============ Cards ============ */
+.a-card {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 1.1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  animation: floaty 7s ease-in-out infinite;
+}
+.a-card.no-tilt { animation: none; }
+
+.a-card:hover {
+  background: var(--glass-strong);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+}
+
+/* Tilt on hover (subtle 3D) */
+.hover-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hover-tilt:hover {
+  transform: rotate3d(1, 1, 0, 8deg) scale(1.03);
+}
+
+/* ============ Chips & Buttons ============ */
+.chip {
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-bounce:hover { animation: bounce 0.45s; }
+
+.btn-ghost {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.05);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-ghost:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 22px rgba(255,255,255,0.18);
+}
+
+/* ============ Links List ============ */
+.list-links {
+  margin-top: 0.35rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.a-link {
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 2px;
+  transition: transform 0.2s ease;
+  color: #e5f6ff;
+}
+.a-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c2), var(--c3));
+  transition: width 0.25s ease;
+}
+.a-link:hover {
+  transform: translateY(-1px);
+}
+.a-link:hover::after {
+  width: 100%;
+}
+
+/* ============ FAQ ============ */
+.faq-item { cursor: pointer; }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.faq-icon {
+  width: 28px; height: 28px; line-height: 28px; text-align: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-weight: 700;
+}
+.faq-a { margin-top: 0.6rem; }
+
+/* ============ Developer Info (DataLink) helpers ============ */
+/* If you also use this CSS in the DataLink page, it will ensure labels are gray & values white */
+.source-card p strong { color: #d1d5db; }
+.source-card p, .source-card p span { color: #fff; }
